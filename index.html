@@ -1,0 +1,496 @@
+de Fernando para Rafaela
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Para Rafaela 💖</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Great+Vibes&display=swap" rel="stylesheet">
+
+<style>
+
+body{
+margin:0;
+font-family:'Poppins',sans-serif;
+background:linear-gradient(135deg,#ff758c,#ff7eb3,#ff9a9e);
+color:white;
+text-align:center;
+overflow-x:hidden;
+}
+
+.stars{
+position:fixed;
+width:100%;
+height:100%;
+background:url("https://www.transparenttextures.com/patterns/stardust.png");
+opacity:0.3;
+z-index:-1;
+}
+
+header{
+padding:80px 20px 40px;
+}
+
+h1{
+font-family:'Great Vibes',cursive;
+font-size:4em;
+}
+
+.subtitle{
+font-size:1.3em;
+max-width:700px;
+margin:auto;
+}
+
+.btn{
+margin-top:25px;
+padding:14px 35px;
+font-size:1.1em;
+border:none;
+border-radius:40px;
+cursor:pointer;
+background:white;
+color:#ff4b7d;
+font-weight:600;
+transition:0.3s;
+}
+
+.btn:hover{
+background:#ff4b7d;
+color:white;
+transform:scale(1.08);
+}
+
+.section{
+padding:50px 20px;
+}
+
+.card{
+background:rgba(255,255,255,0.15);
+backdrop-filter:blur(10px);
+border-radius:20px;
+padding:35px;
+max-width:900px;
+margin:auto;
+box-shadow:0 15px 40px rgba(0,0,0,0.25);
+}
+
+.hidden-message{
+display:none;
+margin-top:25px;
+font-size:1.3em;
+line-height:1.7;
+}
+
+.counter{
+font-size:1.6em;
+font-weight:600;
+margin-top:15px;
+}
+
+/* galeria */
+
+.galeria{
+display:flex;
+flex-wrap:wrap;
+justify-content:center;
+gap:30px;
+margin-top:30px;
+}
+
+.foto-item{
+max-width:220px;
+}
+
+.foto-item img{
+width:220px;
+border-radius:15px;
+box-shadow:0 10px 25px rgba(0,0,0,0.4);
+cursor:pointer;
+transition:0.4s;
+}
+
+.foto-item img:hover{
+transform:scale(1.08);
+}
+
+.foto-item p{
+margin-top:10px;
+font-style:italic;
+}
+
+/* modal */
+
+.modal{
+display:none;
+position:fixed;
+z-index:10;
+padding-top:80px;
+left:0;
+top:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.9);
+}
+
+.modal img{
+margin:auto;
+display:block;
+width:80%;
+max-width:600px;
+border-radius:20px;
+}
+
+.modal span{
+position:absolute;
+top:30px;
+right:40px;
+font-size:40px;
+cursor:pointer;
+}
+
+/* linha do tempo */
+
+.timeline{
+margin-top:30px;
+text-align:left;
+max-width:600px;
+margin:auto;
+}
+
+.timeline div{
+margin:20px 0;
+padding-left:20px;
+border-left:3px solid white;
+}
+
+/* carta */
+
+.envelope{
+
+margin-top:30px;
+
+display:inline-block;
+
+background:white;
+color:#ff4b7d;
+
+padding:15px 30px;
+
+border-radius:30px;
+
+font-size:1.2em;
+font-weight:600;
+
+cursor:pointer;
+
+transition:0.3s;
+
+box-shadow:0 8px 20px rgba(0,0,0,0.25);
+
+}
+
+.envelope:hover{
+
+background:#ff4b7d;
+color:white;
+
+transform:scale(1.08);
+
+}
+
+.carta{
+display:none;
+margin-top:20px;
+font-size:1.2em;
+line-height:1.7;
+}
+
+/* coracoes */
+
+.heart{
+position:fixed;
+top:-20px;
+font-size:22px;
+animation:fall linear infinite;
+color:white;
+opacity:0.8;
+}
+
+@keyframes fall{
+to{transform:translateY(110vh);}
+}
+
+footer{
+margin-top:50px;
+padding:20px;
+font-size:0.9em;
+opacity:0.8;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="stars"></div>
+
+<header>
+
+<h1>Para Rafaela 💕</h1>
+
+<p class="subtitle">
+Desde que você entrou na minha vida tudo ficou mais bonito.
+Seu sorriso ilumina meus dias e faz meu coração bater mais forte.
+</p>
+
+<button class="btn" onclick="mostrarMensagem()">Clique para uma surpresa 💌</button>
+
+<div class="hidden-message" id="mensagem">
+
+Rafaela, você é o amor da minha vida. 💖  
+Cada segundo ao seu lado é o melhor presente que Deus me deu.  
+
+Eu escolheria você mil vezes, em mil vidas diferentes.
+
+<br><br>
+
+Eu te amo infinitamente. ♾️❤️
+
+</div>
+
+</header>
+
+<section class="section">
+
+<div class="card">
+
+<h2>📅 Nosso Tempo Juntos</h2>
+
+<p>Estamos juntos desde <strong>01/01/2025</strong></p>
+
+<div class="counter" id="contador"></div>
+
+</div>
+
+</section>
+
+<section class="section">
+
+<div class="card">
+
+<h2>📸 Nossos Momentos</h2>
+
+<div class="galeria">
+
+<div class="foto-item">
+
+<div class="foto-item">
+<img src="foto4.jpg" onclick="abrirModal(this)">
+<p>Meu lugar favorito é ao seu lado 🥰</p>
+</div>
+
+</div>
+
+<div class="foto-item">
+<img src="foto2.jpg" onclick="abrirModal(this)">
+<p>Seu sorriso mudou meu mundo ✨</p>
+</div>
+
+<div class="foto-item">
+<img src="foto3.jpg" onclick="abrirModal(this)">
+<p>Cada momento com você é mágico 💕</p>
+</div>
+
+<video width="320" height="230" controls>
+<source src="video1.mp4" type="video/mp4">
+Seu navegador não suporta vídeo.
+</video>
+
+<p>Nosso primeiro momento especial ❤️</p>
+
+</div>
+
+</div>
+
+</section>
+
+<section class="section">
+
+<div class="card">
+
+<h2>📖 Nossa História</h2>
+
+<div class="timeline">
+
+<div>
+1/10/2024 <strong>Primeiro encontro</strong><br>
+O dia em que tudo começou.
+</div>
+
+<div>
+11/02/2025<strong>Primeira foto juntos</strong><br>
+Um momento que ficou guardado para sempre.
+</div>
+
+<div>
+01/01/2025 <strong>Nosso namoro</strong><br>
+O começo da melhor parte da minha vida.
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section class="section">
+
+<div class="card">
+
+<h2>💌 Uma carta para você</h2>
+
+<div class="envelope" onclick="abrirCarta()">
+📩 Clique para abrir a carta
+</div>
+
+<div class="carta" id="carta">
+
+Rafaela,
+
+Desde o dia que você entrou na minha vida,
+tudo ficou mais bonito.
+
+Você trouxe alegria, amor e sentido para meus dias.
+
+Não sou a melhor pessoa para demonstrar meus sentimentos, mas quero que saiba o quanto te amo e o quanto sou grato por ter você ao meu lado sempre.
+Tento demonstrar do meu jeito, com pequenos gestos e surpresas, mas o que sinto por você é imenso e infinito.
+Cada momento com você é um presente que eu valorizo demais.
+
+Obrigado por existir
+e por fazer parte da minha história.
+
+Eu te amo para sempre. ❤️
+
+</div>
+
+</div>
+
+</section>
+
+<section class="section">
+
+<div class="card">
+
+<h2>💖 Uma pergunta</h2>
+
+<p>Você promete continuar essa história comigo para sempre?</p>
+
+<button class="btn" onclick="respostaSim()">SIM ❤️</button>
+
+<div id="resposta" style="display:none;margin-top:20px;font-size:1.4em;">
+
+Eu sabia! 💖  
+Nosso amor é eternooo.
+
+</div>
+
+</div>
+
+</section>
+
+<footer>
+Feito com todo meu amor ❤️
+</footer>
+
+<div id="modal" class="modal">
+<span onclick="fecharModal()">&times;</span>
+<img id="imgModal">
+</div>
+
+<audio id="musica" autoplay loop>
+<source src="musica.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+
+function mostrarMensagem(){
+document.getElementById("mensagem").style.display="block"
+}
+
+function abrirCarta(){
+document.getElementById("carta").style.display="block"
+}
+
+const dataInicio=new Date("2025-01-01T19:30:00")
+
+function atualizarContador(){
+
+const agora=new Date()
+const diferenca=agora-dataInicio
+
+const dias=Math.floor(diferenca/(1000*60*60*24))
+const horas=Math.floor((diferenca/(1000*60*60))%24)
+const minutos=Math.floor((diferenca/(1000*60))%60)
+
+document.getElementById("contador").innerHTML=
+dias+" dias, "+horas+" horas e "+minutos+" minutos 💖"
+
+}
+
+setInterval(atualizarContador,1000)
+
+function criarCoracao(){
+
+const heart=document.createElement("div")
+
+heart.classList.add("heart")
+
+heart.innerHTML="❤"
+
+heart.style.left=Math.random()*100+"vw"
+
+heart.style.animationDuration=(Math.random()*3+3)+"s"
+
+document.body.appendChild(heart)
+
+setTimeout(()=>{heart.remove()},6000)
+
+}
+
+setInterval(criarCoracao,300)
+
+function abrirModal(img){
+
+document.getElementById("modal").style.display="block"
+document.getElementById("imgModal").src=img.src
+
+}
+
+function fecharModal(){
+document.getElementById("modal").style.display="none"
+}
+
+function respostaSim(){
+
+document.getElementById("resposta").style.display="block"
+
+for(let i=0;i<80;i++){
+setTimeout(criarCoracao,i*80)
+}
+
+}
+
+window.addEventListener("click",function(){
+document.getElementById("musica").play()
+})
+
+</script>
+
+</body>
+</html>
